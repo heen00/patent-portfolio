@@ -1,0 +1,126 @@
+html {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+}
+
+body {
+  min-height: 100vh;
+  line-height: var(--lh-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--c-violet);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ── Section 공통 ─────────────────────────── */
+.section {
+  position: relative;
+  padding: var(--section-pad) var(--gutter);
+}
+
+/* 고정된 3D 캔버스(z-index:0) 위로 콘텐츠가 지나가도록 */
+main > section,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+/* 레이아웃 단계 표시용 자리 박스. 실제 콘텐츠로 교체되면 제거 */
+.placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--radius);
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+}
+
+.text-gradient {
+  background: var(--grad-neon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.is-scroll-locked {
+  overflow: hidden;
+}
+
+/* ── 필름 그레인 ───────────────────────────
+   SVG 노이즈 타일을 화면 전체에 깔고, 위치만 조금씩 바꿔 지글거리는 질감.
+   background-position 변화라 GPU 메모리를 크게 쓰지 않는다. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px;
+  animation: grain 1.1s steps(5) infinite;
+}
+
+@keyframes grain {
+  0% {
+    background-position: 0 0;
+  }
+  20% {
+    background-position: -37px 61px;
+  }
+  40% {
+    background-position: 83px -29px;
+  }
+  60% {
+    background-position: -71px -97px;
+  }
+  80% {
+    background-position: 47px 113px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* useSplitReveal 대상: 분할이 끝나기 전 원문이 깜빡이지 않도록 숨김 */
+.split-reveal {
+  visibility: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 모션 최소화: 페이드(opacity)는 남기고 이동·반복 모션만 끈다.
+   (스무스 스크롤·커서·마그네틱·3D 움직임은 JS에서 끔) 각 컴포넌트 CSS에도 개별 규칙이 있다. */
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}

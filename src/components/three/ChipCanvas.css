@@ -1,0 +1,12 @@
+.chip-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+  /* 마우스는 window에서 추적하므로 캔버스가 스크롤·터치를 가로채지 않게 */
+  pointer-events: none;
+}
+
+.chip-canvas.is-ready {
+  opacity: 1;
+}

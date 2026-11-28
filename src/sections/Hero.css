@@ -1,0 +1,118 @@
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: var(--header-h) var(--gutter) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(45% 40% at 50% 42%, rgba(139, 92, 246, 0.18), transparent 70%),
+    radial-gradient(30% 30% at 50% 40%, rgba(34, 229, 255, 0.08), transparent 70%);
+}
+
+/* 화면에 고정: Hero를 벗어난 뒤에도 칩이 옆으로 비켜난 채 보이도록.
+   이후 섹션(z-index:1, 배경 투명)이 그 위를 덮으며 지나간다. */
+.hero__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__copy {
+  position: relative;
+  align-self: end;
+  /* 아래 Scroll 안내(약 85px)와 겹치지 않도록 */
+  padding-bottom: clamp(6.5rem, 14vh, 9rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero__role {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-cyan);
+  animation: hero-fade 1.2s var(--ease-out) 0.1s both;
+}
+
+.hero__name {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
+  text-shadow: 0 0 60px rgba(5, 8, 22, 0.8);
+}
+
+.hero__tagline {
+  margin-top: 0.75rem;
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--c-text-muted);
+}
+
+/* ── Scroll 안내 ─────────────────────────── */
+.hero__scroll {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--c-text-muted);
+}
+
+.hero__scroll-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation:
+    hero-fade 1s var(--ease-out) 1.6s both,
+    hero-bob 2.4s ease-in-out 2.6s infinite;
+}
+
+.hero__scroll-label {
+  font-size: 0.7rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--c-cyan), transparent);
+}
+
+/* 로딩 화면이 걷히기 전에는 CSS 등장 애니메이션을 대기(0프레임에 정지) */
+html:not(.is-intro) .hero__role,
+html:not(.is-intro) .hero__scroll-inner {
+  animation-play-state: paused;
+}
+
+/* 모션 최소화: 흔들림 없이 페이드만 */
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-inner {
+    animation: hero-fade 0.8s ease 0.4s both;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}

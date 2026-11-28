@@ -1,0 +1,8 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem var(--gutter);
+  border-top: 1px solid var(--c-line);
+  font-size: var(--fs-label);
+  color: var(--c-text-muted);
+}

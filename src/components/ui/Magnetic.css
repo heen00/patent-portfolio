@@ -1,0 +1,13 @@
+.magnetic,
+.magnetic__inner {
+  display: inline-block;
+}
+
+.magnetic {
+  max-width: 100%;
+}
+
+.magnetic__inner {
+  max-width: 100%;
+  will-change: transform;
+}

@@ -1,0 +1,41 @@
+:root {
+  /* ── Color ─────────────────────────────── */
+  --c-bg: #050816;          /* 가장 깊은 남색 */
+  --c-bg-elev: #0a1030;     /* 카드·패널 */
+  --c-line: rgba(140, 160, 255, 0.14);
+  --c-text: #e6ecff;
+  --c-text-muted: #8a93b8;
+  --c-cyan: #22e5ff;
+  --c-violet: #8b5cf6;
+  --c-glow-cyan: rgba(34, 229, 255, 0.45);
+  --c-glow-violet: rgba(139, 92, 246, 0.45);
+  --grad-neon: linear-gradient(120deg, var(--c-cyan), var(--c-violet));
+
+  /* ── Typography ────────────────────────── */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+
+  --fs-display: clamp(3.25rem, 9vw, 9rem);
+  --fs-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --fs-h2: clamp(1.75rem, 3.6vw, 3rem);
+  --fs-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-label: 0.8125rem;
+
+  --lh-tight: 1.08;
+  --lh-body: 1.7;
+  --ls-tight: -0.035em;
+  --ls-label: 0.18em;
+
+  /* ── Space & layout ────────────────────── */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-pad: clamp(7rem, 16vh, 12rem);
+  --max-w: 1320px;
+  --radius: 18px;
+  --header-h: 72px;
+
+  /* ── Motion ────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.6s;
+}

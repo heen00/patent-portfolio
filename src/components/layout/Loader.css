@@ -1,0 +1,73 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background:
+    radial-gradient(50% 40% at 50% 100%, rgba(139, 92, 246, 0.14), transparent 70%),
+    var(--c-bg);
+  will-change: transform;
+}
+
+/* 걷힐 때 보이는 아래쪽 네온 가장자리 */
+.loader::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--grad-neon);
+  box-shadow:
+    0 0 24px var(--c-glow-cyan),
+    0 0 60px var(--c-glow-violet);
+}
+
+.loader__inner {
+  position: absolute;
+  inset: 0;
+  padding: var(--gutter);
+}
+
+.loader__brand {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.loader__brand span {
+  color: var(--c-text-muted);
+  font-weight: 400;
+}
+
+.loader__count {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + 1.5rem);
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(5rem, 16vw, 14rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: var(--ls-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__pct {
+  margin-left: 0.1em;
+  font-size: 0.25em;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-cyan);
+}
+
+.loader__bar {
+  position: absolute;
+  inset: auto var(--gutter) var(--gutter);
+  height: 1px;
+  background: var(--c-line);
+}
+
+.loader__bar span {
+  display: block;
+  height: 100%;
+  background: var(--grad-neon);
+  transform: scaleX(0);
+  transform-origin: left;
+}

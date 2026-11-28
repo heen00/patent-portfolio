@@ -1,0 +1,20 @@
+.contact {
+  min-height: 90svh;
+  display: flex;
+  align-items: center;
+}
+
+.contact__closing {
+  max-width: 14ch;
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}

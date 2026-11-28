@@ -1,0 +1,47 @@
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+/* 크기는 width/height로 바꿔 테두리 두께가 함께 커지지 않게. 중심은 바깥의 -50% 이동이 유지 */
+.cursor__dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--c-cyan);
+  box-shadow: 0 0 14px var(--c-glow-cyan);
+  transition:
+    width 0.45s var(--ease-out),
+    height 0.45s var(--ease-out),
+    background 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.cursor.is-hover .cursor__dot {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(34, 229, 255, 0.7);
+  background: rgba(34, 229, 255, 0.08);
+  backdrop-filter: blur(1px);
+}
+
+.cursor.is-down .cursor__dot {
+  transform: scale(0.8);
+}

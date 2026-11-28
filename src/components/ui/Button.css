@@ -1,0 +1,35 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 1em 2em;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  /* 긴 이메일 주소도 좁은 화면에서 넘치지 않게 */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    background var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.btn--outline {
+  border: 1px solid var(--c-cyan);
+  color: var(--c-cyan);
+}
+
+.btn--outline:hover {
+  background: rgba(34, 229, 255, 0.08);
+  box-shadow: 0 0 28px var(--c-glow-cyan);
+}
+
+.btn--solid {
+  background: var(--grad-neon);
+  color: var(--c-bg);
+}
+
+.btn--solid:hover {
+  box-shadow: 0 0 32px var(--c-glow-violet);
+}
